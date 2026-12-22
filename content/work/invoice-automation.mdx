@@ -1,0 +1,43 @@
+---
+# TODO(content): sample case study. Replace with a real project or delete.
+title: Cut invoice processing from 3 days to 4 hours
+slug: invoice-automation
+client: A regional accounting firm
+anonymised: true
+industry: Finance and accounting
+services: [data-extraction, workflow-automation]
+summary: Supplier invoices arrived by email in a dozen formats and were keyed in by hand. We built a pipeline that reads, checks and posts them, and sends only the odd ones to a person.
+heroMetric: 3 days to 4 hours
+results:
+  - { value: "4 hrs", label: "from inbox to ledger, down from 3 days" }
+  - { value: "88%", label: "of invoices posted with no manual entry" }
+  - { value: "31 hrs", label: "of staff time back each week" }
+timeline: 6 weeks
+stack: [Python, OCR, LLM extraction, Xero API, Postgres]
+testimonial:
+  quote: Month-end used to mean late nights. Now the invoices are in before we've had coffee.
+  name: "[Client name]"
+  role: "[Role, Company]"
+cover: invoices
+order: 1
+sample: true
+---
+
+## The problem
+
+The finance team received around 900 supplier invoices a month, by email, in a dozen layouts. Two people spent most of their week typing them into the accounting system and chasing mismatches with purchase orders.
+
+## What we built
+
+A pipeline that collects invoices from a shared inbox, reads each one, checks it against the matching purchase order and posts it to the ledger. Anything unusual (a new supplier, a total that doesn't match) goes to a review queue instead.
+
+## How it works
+
+1. **Collect.** New emails are picked up every five minutes and attachments are stored.
+2. **Read.** Each invoice is read into structured fields: supplier, dates, line items, tax and total.
+3. **Check.** Fields are matched to purchase orders and supplier records, with rules the team can edit.
+4. **Post or flag.** Clean invoices are posted automatically. Others land in a review screen with the reason highlighted.
+
+## Results
+
+The team now reviews exceptions rather than typing every invoice, and month-end closes days earlier.

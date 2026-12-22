@@ -1,0 +1,211 @@
+/*
+ * Design tokens. This is the only file that may contain colour values.
+ *
+ * Three layers:
+ *   1. Raw tokens (:root)        the values from the design spec
+ *   2. Surface roles             what a colour is for; .surface-marble re-maps them
+ *   3. Tailwind theme (@theme)   utilities such as bg-card, text-fg-2, border-line
+ */
+
+:root {
+  /* Dark canvas */
+  --bg-0: #08090a;
+  --bg-1: #0f1011;
+  --bg-2: #141516;
+  --bg-3: #191a1b;
+  --border-subtle: rgb(255 255 255 / 0.06);
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.14);
+  --text-1: #f7f8f8;
+  --text-2: #d0d6e0;
+  --text-3: #8a8f98;
+  --text-4: #62666d; /* decoration only: fails AA for body text */
+
+  /* Light marble panels */
+  --marble-0: #fafafa;
+  --marble-1: #f5f5f5;
+  --marble-2: #eeeeee;
+  --sand-line: #d7cfc1;
+  --ink-1: #17171c;
+  --ink-2: #424242;
+  --ink-3: #616161;
+  --ink-border-subtle: rgb(23 23 28 / 0.07);
+  --ink-border: rgb(23 23 28 / 0.1);
+  --ink-border-strong: rgb(23 23 28 / 0.22);
+
+  /* Accent */
+  --accent: #7170ff;
+  --accent-hover: #828fff;
+  --accent-tint: rgb(113 112 255 / 0.12);
+  --accent-spotlight: rgb(113 112 255 / 0.08);
+  /* The accent is only 3.7:1 on marble, so text links there use a darker step. */
+  --accent-ink: #5251d6;
+  --accent-ink-hover: #3d3cb8;
+  --glow-coral: #ff7759;
+  --glow-violet: #7670c5;
+  --glow-blue: #4c6ee6;
+  --signal-gradient: linear-gradient(
+    78deg,
+    var(--glow-coral) 0%,
+    var(--glow-violet) 60%,
+    var(--glow-blue) 90%
+  );
+  /* Strand colour of the hero light-fibre animation, read by its shader. */
+  --hero-fiber: #e4ded4;
+
+  /* Status */
+  --success: #3ccf91;
+  --warning: #f2c94c;
+  --danger: #eb5757;
+
+  --noise-opacity: 0.025;
+}
+
+/* Surface roles: dark is the default. */
+:root,
+.surface-dark {
+  --surface: var(--bg-0);
+  --raised: var(--bg-1);
+  --card: var(--bg-2);
+  --card-hover: var(--bg-3);
+  --field: var(--bg-3);
+  --wash: rgb(255 255 255 / 0.05);
+  --fg-1: var(--text-1);
+  --fg-2: var(--text-2);
+  --fg-3: var(--text-3);
+  --fg-4: var(--text-4);
+  --line-subtle: var(--border-subtle);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --link: var(--accent);
+  --link-hover: var(--accent-hover);
+  --inverse: var(--text-1);
+  --on-inverse: var(--bg-0);
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  color-scheme: dark;
+}
+
+/* A dark card placed inside a marble panel. */
+.surface-marble .surface-dark {
+  color: var(--fg-2);
+  background-color: var(--surface);
+}
+
+.surface-marble {
+  --surface: var(--marble-1);
+  --raised: var(--marble-2);
+  --card: var(--marble-0);
+  --card-hover: var(--marble-0);
+  --field: var(--marble-0);
+  --wash: rgb(23 23 28 / 0.05);
+  --fg-1: var(--ink-1);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  --fg-4: var(--sand-line);
+  --line-subtle: var(--ink-border-subtle);
+  --line: var(--ink-border);
+  --line-strong: var(--ink-border-strong);
+  --link: var(--accent-ink);
+  --link-hover: var(--accent-ink-hover);
+  --inverse: var(--ink-1);
+  --on-inverse: var(--marble-0);
+  --card-shadow: 0 1px 2px rgb(23 23 28 / 0.04), 0 8px 24px rgb(23 23 28 / 0.05);
+  color-scheme: light;
+  color: var(--fg-2);
+  background-color: var(--surface);
+}
+
+@theme {
+  /* Remove Tailwind's default scales so only design tokens can be used. */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  --font-weight-body: 400;
+  --font-weight-ui: 510;
+  --font-weight-heading: 590;
+
+  --text-display: clamp(3.5rem, 7.5vw, 6rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 590;
+
+  --text-h2: clamp(2.25rem, 4vw, 3.5rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 590;
+
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.33;
+  --text-h3--letter-spacing: -0.012em;
+  --text-h3--font-weight: 590;
+
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.33;
+  --text-h4--letter-spacing: -0.012em;
+  --text-h4--font-weight: 590;
+
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.6;
+  --text-lg--letter-spacing: -0.011em;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.011em;
+
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.5;
+  --text-sm--letter-spacing: -0.01em;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.08em;
+
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  --container-prose: 60ch;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: var(--bg-0);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-field: var(--field);
+  --color-wash: var(--wash);
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-line-subtle: var(--line-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-glow-coral: var(--glow-coral);
+  --color-glow-violet: var(--glow-violet);
+  --color-glow-blue: var(--glow-blue);
+  --color-sand: var(--sand-line);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --shadow-card: var(--card-shadow);
+}

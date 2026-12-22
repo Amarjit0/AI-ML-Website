@@ -1,0 +1,39 @@
+---
+# TODO(content): sample case study. Replace with a real project or delete.
+title: Cleared a 2,000-ticket support backlog in 3 weeks
+slug: support-triage
+client: An online homeware brand
+anonymised: true
+industry: E-commerce and retail
+services: [ai-agents, integrations]
+summary: The support inbox grew faster than the team could hire. We built an assistant that sorts every ticket, answers order-status questions with live data and drafts replies for the rest.
+heroMetric: 2,000 tickets in 3 weeks
+results:
+  - { value: "41%", label: "of tickets resolved without a person" }
+  - { value: "6 hrs", label: "median first response, down from 2 days" }
+  - { value: "3 wks", label: "to clear the backlog" }
+timeline: 4 weeks
+stack: [LLM agent, Helpdesk API, Shopify API, Postgres]
+cover: support
+order: 3
+sample: true
+---
+
+## The problem
+
+Seasonal peaks left the support team days behind. Most tickets were simple ("where is my order?") but each still took a person several minutes to look up and answer.
+
+## What we built
+
+An assistant inside the existing helpdesk that reads each ticket, tags it, looks up the order and either answers it or drafts a reply for an agent to approve.
+
+## How it works
+
+1. **Sort.** Every new ticket is tagged by topic and urgency.
+2. **Look up.** Order status, tracking and refund rules come from the shop and courier systems.
+3. **Answer or draft.** Simple questions are answered directly; others get a drafted reply for approval.
+4. **Escalate.** Refunds over a set limit always go to a person.
+
+## Results
+
+The team now spends its time on the conversations that need a person, and customers hear back the same day.

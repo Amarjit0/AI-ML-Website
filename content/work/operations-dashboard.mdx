@@ -1,0 +1,39 @@
+---
+# TODO(content): sample case study. Replace with a real project or delete.
+title: Replaced 14 spreadsheets with one live operations view
+slug: operations-dashboard
+client: A regional delivery company
+anonymised: true
+industry: Logistics
+services: [internal-tools, integrations]
+summary: Dispatch, drivers and the office each kept their own spreadsheet, so nobody had the full picture. We built one live dashboard fed by the systems they already use.
+heroMetric: 14 spreadsheets to 1
+results:
+  - { value: "1", label: "live view, replacing 14 spreadsheets" }
+  - { value: "9 hrs", label: "saved on weekly reporting" }
+  - { value: "35%", label: "fewer late-delivery complaints" }
+timeline: 7 weeks
+stack: [Next.js, Postgres, Telematics API, Accounting API]
+cover: dashboard
+order: 4
+sample: true
+---
+
+## The problem
+
+Every morning started with copying numbers between spreadsheets. Late deliveries were spotted after the customer called, not before.
+
+## What we built
+
+An internal dashboard that pulls orders, driver locations and delivery confirmations into one place, with alerts when a delivery is at risk.
+
+## How it works
+
+1. **Connect.** Orders, vehicle tracking and proofs of delivery are synced every few minutes.
+2. **Show.** One screen shows today's orders, each driver's progress and any exceptions.
+3. **Alert.** Deliveries likely to be late are flagged early, and the customer is told automatically.
+4. **Report.** The weekly report builds itself from the same data.
+
+## Results
+
+The office works from one set of numbers, and problems are caught before customers notice them.
